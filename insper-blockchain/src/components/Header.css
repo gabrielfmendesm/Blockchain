@@ -4,30 +4,29 @@
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: var(--header-padding, 0.75rem 2rem); /* SEMPRE o mesmo */
-  margin: var(--header-margin, 0); /* SEMPRE o mesmo */
-  background: transparent; /* Sempre transparente */
-  transition: none; /* Remove TODAS as transições */
+  padding: var(--header-padding, 0.75rem 2rem);
+  margin: var(--header-margin, 0);
+  background: transparent;
+  transition: none;
 }
 
-/* Fundo circular que aparece SEM afetar layout */
 .header::before {
   content: '';
   position: absolute;
   top: 0.5rem;
-  left: var(--dynamic-left-offset, 26rem); /* Agora dinâmico - acompanha movimento dos elementos */
-  right: var(--dynamic-right-offset, 26rem); /* Agora dinâmico - acompanha movimento dos elementos */
+  left: var(--dynamic-left-offset, 26rem);
+  right: var(--dynamic-right-offset, 26rem);
   bottom: 0.5rem;
   background: rgba(255, 255, 255, var(--header-opacity, 0));
   backdrop-filter: blur(var(--header-blur, 0)) saturate(180%);
   -webkit-backdrop-filter: blur(var(--header-blur, 0)) saturate(180%);
   border-radius: var(--border-radius, 0);
-  box-shadow: 
+  box-shadow:
     0 8px 32px rgba(0, 0, 0, var(--header-opacity, 0)),
     0 1px 0 rgba(255, 255, 255, calc(var(--header-opacity, 0) * 6.67)) inset,
     0 -1px 0 rgba(0, 0, 0, calc(var(--header-opacity, 0) * 0.42)) inset;
   border: 1px solid rgba(255, 255, 255, calc(var(--header-opacity, 0) * 6.67));
-  z-index: -1; /* Fica atrás dos elementos */
+  z-index: -1;
   pointer-events: none;
   transition: opacity 0.6s ease-in-out, backdrop-filter 0.6s ease-in-out;
 }
@@ -40,29 +39,33 @@
   margin: 0 auto;
   width: 100%;
   position: relative;
-  z-index: 1; /* Fica acima do pseudo-elemento */
+  z-index: 10;
 }
 
 .header__left {
   display: flex;
   align-items: center;
-  gap: 0.3rem; /* Espaço reduzido entre logo e texto */
+  gap: 0.3rem;
   flex: 1;
   min-width: 0;
-  transform: translateX(var(--logo-offset, 0)); /* Controlado pelo JS */
-  transition: none; /* Remove transições CSS */
+  transform: translateX(var(--logo-offset, 0));
+  transition: none;
+  position: relative;
+  z-index: 12;
 }
 
 .header__logo {
   display: flex;
   align-items: center;
   flex-shrink: 0;
+  position: relative;
+  z-index: 14;
 }
 
 .header__logo-img {
-  height: 65px; /* Logo maior - aumentada de 55px para 65px */
-  width: 65px; /* Logo maior - aumentada de 55px para 65px */
-  transition: none; /* Remove transições para evitar conflitos */
+  height: 65px;
+  width: 65px;
+  transition: none;
 }
 
 .header__brand-text {
@@ -75,7 +78,9 @@
   transform-origin: left center;
   transform: scale(var(--text-scale, 1));
   opacity: var(--text-opacity, 1);
-  transition: none; /* Remove transições CSS */
+  transition: none;
+  position: relative;
+  z-index: 14;
 }
 
 .header__brand-main {
@@ -95,18 +100,14 @@
 .header__nav {
   display: flex;
   align-items: center;
-  gap: var(--nav-gap, 2rem); /* Controlado pelo JS */
+  gap: var(--nav-gap, 2rem);
   position: absolute;
   left: 50%;
-  transform: translateX(calc(-50% + var(--nav-offset, 0rem))); /* Centralizada dinamicamente entre logo e sign-in */
-  /* Fundo removido - apenas as abas sem background */
-  padding: var(--nav-padding, 0.5rem 1.5rem); /* Controlado pelo JS */
-  /* border-radius, backdrop-filter e border removidos */
-  transition: none; /* Remove TODAS as transições */
-  z-index: 2; /* Garante que fique acima do pseudo-elemento */
+  transform: translateX(calc(-50% + var(--nav-offset, 0rem)));
+  padding: var(--nav-padding, 0.5rem 1.5rem);
+  transition: none;
+  z-index: 15;
 }
-
-/* Remove esta regla que pode causar conflito */
 
 .header__nav-link {
   color: var(--text-secondary, #6c757d);
@@ -116,7 +117,7 @@
   transition: all 0.2s ease;
   position: relative;
   padding: 0.5rem 0;
-  z-index: 2; /* Garante que os links sejam clicáveis */
+  z-index: 16;
 }
 
 .header__nav-link:hover {
@@ -145,8 +146,10 @@
   flex: 1;
   justify-content: flex-end;
   min-width: 0;
-  transform: translateX(calc(-1 * var(--signin-offset, 0))); /* Controlado pelo JS */
-  transition: none; /* Remove transições CSS */
+  transform: translateX(calc(-1 * var(--signin-offset, 0)));
+  transition: none;
+  position: relative;
+  z-index: 13;
 }
 
 .header__signin-btn {
@@ -159,7 +162,9 @@
   cursor: pointer;
   font-size: 0.9rem;
   box-shadow: 0 4px 15px rgba(246, 139, 35, 0.3);
-  transition: transform 0.2s ease, box-shadow 0.2s ease; /* Apenas hover effects */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  z-index: 20;
 }
 
 .header__signin-btn:hover {
@@ -172,42 +177,40 @@
   transform: translateY(0);
 }
 
-/* Responsividade */
 @media (max-width: 768px) {
   .header {
     padding: 1rem;
   }
-  
+
   .header__nav {
     position: relative;
     left: auto;
     transform: none;
-    /* Fundo removido também em mobile */
     padding: 0;
     gap: 1rem;
   }
-  
+
   .header__nav-link {
     font-size: 0.85rem;
     padding: 0.3rem 0;
   }
-  
+
   .header__left {
-    gap: 0.5rem; /* Gap reduzido também no mobile */
+    gap: 0.5rem;
   }
-  
+
   .header__brand-text {
     line-height: 1;
   }
-  
+
   .header__brand-main {
     font-size: 1.25rem;
   }
-  
+
   .header__brand-sub {
     font-size: 0.8rem;
   }
-  
+
   .header__signin-btn {
     padding: 0.6rem 1.2rem;
     font-size: 0.85rem;
@@ -218,19 +221,19 @@
   .header__nav {
     display: none;
   }
-  
+
   .header__left {
-    gap: 0.3rem; /* Gap ainda menor para telas pequenas */
+    gap: 0.3rem;
   }
-  
+
   .header__brand-main {
     font-size: 1.1rem;
   }
-  
+
   .header__brand-sub {
     font-size: 0.75rem;
   }
-  
+
   .header__signin-btn {
     padding: 0.5rem 1rem;
     font-size: 0.8rem;
