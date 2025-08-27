@@ -100,7 +100,7 @@
   transform: translateX(calc(-50% + var(--nav-offset, 0rem)));
   padding: var(--nav-padding, 0.5rem 1.5rem);
   transition: none;
-  z-index: 2;
+  z-index: 4;
 }
 
 .header__nav-link {
@@ -159,6 +159,7 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   position: relative;
   z-index: 10;
+  transform: translateZ(0);
 }
 
 .header__signin-btn:hover {
