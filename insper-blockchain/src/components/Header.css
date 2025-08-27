@@ -75,6 +75,7 @@
   transform: scale(var(--text-scale, 1));
   opacity: var(--text-opacity, 1);
   transition: none;
+  margin-left: -0.5rem;
 }
 
 .header__brand-main {

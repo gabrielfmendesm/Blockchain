@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import './Header.css';
+import Logo from '../assets/logo.svg';
 
 const Header = () => {
   const [scrollY, setScrollY] = useState(0);
@@ -83,7 +84,7 @@ const Header = () => {
         <div className="header__left">
           <div className="header__logo">
             <img
-              src="/src/assets/logo.svg"
+              src={Logo}
               alt="Blockchain Insper Logo"
               className="header__logo-img"
             />
