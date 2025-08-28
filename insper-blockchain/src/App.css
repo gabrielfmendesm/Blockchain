@@ -1,11 +1,7 @@
-/* App.css - Estilos específicos da aplicação */
-
 .app {
   width: 100%;
   min-height: 100vh;
 }
-
-/* Utilitários */
 .text-center {
   text-align: center;
 }
@@ -18,7 +14,6 @@
   display: block;
 }
 
-/* Animações globais */
 @keyframes pulse {
   0%, 100% {
     opacity: 1;

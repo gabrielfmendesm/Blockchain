@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import './Header.css';
 import Logo from '../assets/logo.svg';
@@ -8,6 +8,7 @@ const Header = () => {
   const [prevScrollY, setPrevScrollY] = useState(0);
   const [isRepositioning, setIsRepositioning] = useState(false);
   const [showCircularHeader, setShowCircularHeader] = useState(false);
+  const headerRef = useRef(null);
 
   const easeInOutQuad = (t) => {
     return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
@@ -32,12 +33,33 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [prevScrollY]);
 
-  // Reset header state when component mounts (page navigation)
   useEffect(() => {
     setScrollY(0);
     setPrevScrollY(0);
     setIsRepositioning(false);
     setShowCircularHeader(false);
+  }, []);
+
+  useEffect(() => {
+    function updateHeaderOffset() {
+      const el = headerRef.current;
+      if (!el) return;
+      const h = Math.round(el.getBoundingClientRect().height);
+      document.documentElement.style.setProperty('--header-safe-offset', `${h}px`);
+    }
+
+    updateHeaderOffset();
+    window.addEventListener('resize', updateHeaderOffset);
+    let ro;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(updateHeaderOffset);
+      if (headerRef.current) ro.observe(headerRef.current);
+    }
+
+    return () => {
+      window.removeEventListener('resize', updateHeaderOffset);
+      if (ro) ro.disconnect();
+    };
   }, []);
 
   const repositionProgress = isRepositioning ? Math.min(scrollY / 80, 1) : 0;
@@ -59,7 +81,6 @@ const Header = () => {
 
   const baseLeftOffset = 18;
   const avgOffset = (logoOffset + signInOffset) / 2;
-  // Garantir que o header sempre fique centralizado independente da página
   const dynamicLeftOffset = repositionProgress > 0 ? baseLeftOffset + (avgOffset * 0.7) : 18;
   const dynamicRightOffset = repositionProgress > 0 ? baseLeftOffset + (avgOffset * 0.7) : 18;
 
@@ -72,6 +93,7 @@ const Header = () => {
 
   return (
     <header
+      ref={headerRef}
       className="header"
       style={{
         '--header-opacity': headerOpacity,

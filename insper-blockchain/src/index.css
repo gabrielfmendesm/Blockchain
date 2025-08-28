@@ -12,7 +12,7 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  /* Variáveis CSS para cores - Paleta clara com laranja */
+  
   --text-primary: #2c3e50;
   --text-secondary: #6c757d;
   --text-muted: #9ca3af;
@@ -80,12 +80,9 @@ button:focus-visible {
   outline: 4px auto #f68b23;
 }
 
-/* Scroll suave */
 html {
   scroll-behavior: smooth;
 }
-
-/* Scrollbar personalizada */
 ::-webkit-scrollbar {
   width: 8px;
 }
