@@ -2,7 +2,13 @@ import './Home.css';
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from 'react';
 import Logo from "../assets/logo.svg";
+import {
+  IoRocketOutline,
+  IoEye,
+  IoCompass,
+} from 'react-icons/io5';
 import Insper from "../assets/partners/insper.jpeg";
+import AboutImage from "../assets/about/insper.jpeg";
 import MercadoBTC from "../assets/partners/mercado_bitcoin.jpeg";
 import Ambev from "../assets/partners/ambev.jpeg";
 import Itau from "../assets/partners/itau.jpeg";
@@ -350,9 +356,7 @@ const Home = () => {
               <div className="about__mission">
                 <div className="about__feature">
                   <div className="about__icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z" fill="#f68b23"/>
-                    </svg>
+                    <IoRocketOutline />
                   </div>
                   <h3>Nossa Missão</h3>
                 </div>
@@ -365,9 +369,7 @@ const Home = () => {
               <div className="about__vision">
                 <div className="about__feature">
                   <div className="about__icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M12 4.5C7 4.5 2.73 7.61 1 12C2.73 16.39 7 19.5 12 19.5C17 19.5 21.27 16.39 23 12C21.27 7.61 17 4.5 12 4.5ZM12 17C9.24 17 7 14.76 7 12C7 9.24 9.24 7 12 7C14.76 7 17 9.24 17 12C17 14.76 14.76 17 12 17ZM12 9C10.34 9 9 10.34 9 12C9 13.66 10.34 15 12 15C13.66 15 15 13.66 15 12C15 10.34 13.66 9 12 9Z" fill="#22c55e"/>
-                    </svg>
+                    <IoEye />
                   </div>
                   <h3>Nossa Visão</h3>
                 </div>
@@ -380,10 +382,7 @@ const Home = () => {
               <div className="about__values">
                 <div className="about__feature">
                   <div className="about__icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z" fill="#8b5cf6"/>
-                      <path d="M12 6L12.87 9.26L16 10L12.87 10.74L12 14L11.13 10.74L8 10L11.13 9.26L12 6Z" fill="#8b5cf6"/>
-                    </svg>
+                    <IoCompass />
                   </div>
                   <h3>Nossos Valores</h3>
                 </div>
@@ -399,15 +398,7 @@ const Home = () => {
               className="about__image-section"
             >
               <div className="about__image-placeholder">
-                <div className="about__image-content">
-                  <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M4 5H20V19H4V5ZM2 5C2 3.89543 2.89543 3 4 3H20C21.1046 3 22 3.89543 22 5V19C22 20.1046 21.1046 21 20 21H4C2.89543 21 2 20.1046 2 19V5Z" fill="#f68b23"/>
-                    <circle cx="9" cy="9" r="2" fill="#f68b23"/>
-                    <path d="M4 19L8 15L11 17L16 12L20 16V19H4Z" fill="#f68b23"/>
-                  </svg>
-                  <p>Imagem em breve</p>
-                  <small>Espaço reservado para foto da equipe ou evento</small>
-                </div>
+                <img src={AboutImage} alt="Equipe Blockchain Insper" className="about__image-final" />
               </div>
             </div>
           </div>
