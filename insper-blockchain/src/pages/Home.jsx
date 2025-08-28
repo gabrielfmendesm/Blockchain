@@ -1,6 +1,7 @@
 import './Home.css';
+// eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
-import Logo from "../assets/logo.svg"; // seu logo
+import Logo from "../assets/logo.svg";
 
 const Home = () => {
   return (

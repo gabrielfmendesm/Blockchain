@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import './Header.css';
 import Logo from '../assets/logo.svg';
 
@@ -31,6 +32,14 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [prevScrollY]);
 
+  // Reset header state when component mounts (page navigation)
+  useEffect(() => {
+    setScrollY(0);
+    setPrevScrollY(0);
+    setIsRepositioning(false);
+    setShowCircularHeader(false);
+  }, []);
+
   const repositionProgress = isRepositioning ? Math.min(scrollY / 80, 1) : 0;
   const headerProgress = isRepositioning ? Math.max(0, Math.min(scrollY / 150, 1)) : 0;
 
@@ -50,8 +59,9 @@ const Header = () => {
 
   const baseLeftOffset = 18;
   const avgOffset = (logoOffset + signInOffset) / 2;
-  const dynamicLeftOffset = baseLeftOffset + (avgOffset * 0.7);
-  const dynamicRightOffset = baseLeftOffset + (avgOffset * 0.7);
+  // Garantir que o header sempre fique centralizado independente da página
+  const dynamicLeftOffset = repositionProgress > 0 ? baseLeftOffset + (avgOffset * 0.7) : 18;
+  const dynamicRightOffset = repositionProgress > 0 ? baseLeftOffset + (avgOffset * 0.7) : 18;
 
   const headerMargin = '0';
   const headerPadding = '0.75rem 2rem';
@@ -105,9 +115,9 @@ const Header = () => {
         </nav>
 
         <div className="header__right">
-          <button className="header__signin-btn">
-            Sign In
-          </button>
+          <Link to="/contact" className="header__signin-btn">
+            Contato
+          </Link>
         </div>
       </div>
     </header>
