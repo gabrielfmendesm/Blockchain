@@ -1,6 +1,6 @@
 .contact-wrapper {
   min-height: 100vh;
-  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 50%, #fff4e6 100%);
+  background: #ffffff;
   position: relative;
 }
 
@@ -16,23 +16,94 @@
   z-index: 2;
 }
 
-.contact-wrapper::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: radial-gradient(circle at 30% 50%, rgba(246, 139, 35, 0.1) 0%, transparent 50%),
-              radial-gradient(circle at 70% 80%, rgba(255, 154, 60, 0.1) 0%, transparent 50%);
-  z-index: 1;
-}
-
 .contact__container {
   max-width: 1200px;
   width: 100%;
   text-align: center;
   padding-top: 2rem;
+}
+
+/* Independent background orbs for Contact page (max 4) */
+.contact-orbs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.contact-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(16px);
+  opacity: 0.9;
+  will-change: transform, left, top;
+}
+
+.contact-orb--1 {
+  width: 360px;
+  height: 360px;
+  left: -6%;
+  top: 6%;
+  background: radial-gradient(circle at 30% 30%, rgba(246,139,35,0.95), rgba(255,154,60,0.85) 60%, rgba(255,154,60,0) 100%);
+  animation: contact-float-1 20s ease-in-out infinite;
+}
+
+.contact-orb--2 {
+  width: 260px;
+  height: 260px;
+  right: -8%;
+  top: 18%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,154,60,0.92), rgba(246,139,35,0.82) 60%, rgba(246,139,35,0) 100%);
+  animation: contact-float-2 24s ease-in-out infinite;
+}
+
+.contact-orb--3 {
+  width: 300px;
+  height: 300px;
+  left: 8%;
+  bottom: -6%;
+  background: radial-gradient(circle at 30% 30%, rgba(246,139,35,0.92), rgba(255,154,60,0.78) 60%, rgba(255,154,60,0) 100%);
+  animation: contact-float-3 22s ease-in-out infinite;
+}
+
+.contact-orb--4 {
+  width: 180px;
+  height: 180px;
+  right: 16%;
+  bottom: 6%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,154,60,0.9), rgba(246,139,35,0.78) 60%, rgba(246,139,35,0) 100%);
+  animation: contact-float-4 26s ease-in-out infinite;
+}
+
+@keyframes contact-float-1 {
+  0% { transform: translate(0,0) scale(1); }
+  25% { transform: translate(6vw,4vh) scale(1.02); }
+  50% { transform: translate(2vw,10vh) scale(0.98); }
+  75% { transform: translate(-6vw,6vh) scale(1.01); }
+  100% { transform: translate(0,0) scale(1); }
+}
+
+@keyframes contact-float-2 {
+  0% { transform: translate(0,0) scale(1); }
+  20% { transform: translate(-6vw,6vh) scale(1.03); }
+  40% { transform: translate(-2vw,-8vh) scale(0.98); }
+  60% { transform: translate(6vw,-2vh) scale(1.01); }
+  100% { transform: translate(0,0) scale(1); }
+}
+
+@keyframes contact-float-3 {
+  0% { transform: translate(0,0) scale(1); }
+  30% { transform: translate(-10vw,-4vh) scale(0.99); }
+  60% { transform: translate(8vw,8vh) scale(1.02); }
+  100% { transform: translate(0,0) scale(1); }
+}
+
+@keyframes contact-float-4 {
+  0% { transform: translate(0,0) scale(1); }
+  25% { transform: translate(4vw,-6vh) scale(0.98); }
+  50% { transform: translate(-6vw,6vh) scale(1.03); }
+  100% { transform: translate(0,0) scale(1); }
 }
 
 .contact__title {

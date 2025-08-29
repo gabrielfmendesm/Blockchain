@@ -1,5 +1,5 @@
 import './Home.css';
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import { useEffect, useRef, useState } from 'react';
 import Logo from "../assets/logo.svg";
 import {
@@ -31,6 +31,7 @@ const Home = () => {
   const [isTyping, setIsTyping] = useState(false);
   const [isTyped, setIsTyped] = useState(false);
   const [hasAnimated, setHasAnimated] = useState(false);
+  const hasAnimatedRef = useRef(hasAnimated);
   const [displayText, setDisplayText] = useState('Con');
   const [requestedTyping, setRequestedTyping] = useState(false);
   const [titleAnimated, setTitleAnimated] = useState(false);
@@ -46,6 +47,10 @@ const Home = () => {
       setIsTyping(true);
     }
   };
+
+  useEffect(() => {
+    hasAnimatedRef.current = hasAnimated;
+  }, [hasAnimated]);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -96,7 +101,7 @@ const Home = () => {
             setRequestedTyping(true);
             const startAfter = Math.max(titleDelay + titleDuration - lead, 0);
             timerId = setTimeout(() => {
-              if (!hasAnimated) {
+              if (!hasAnimatedRef.current) {
                 setHasAnimated(true);
                 setIsTyping(true);
               }
@@ -119,7 +124,7 @@ const Home = () => {
     const el = titleRef.current;
     if (!el) return;
 
-    const onAnimEnd = (e) => {
+    const onAnimEnd = () => {
       setTitleAnimated(true);
       if (requestedTyping && !hasAnimated) {
         setHasAnimated(true);
@@ -163,6 +168,13 @@ const Home = () => {
   }, [isTyping]);
   return (
     <div className="home">
+      <div className="bg-orbs" aria-hidden="true">
+        <div className="orb orb--1" />
+        <div className="orb orb--2" />
+        <div className="orb orb--3" />
+        <div className="orb orb--4" />
+  <div className="orb orb--5" />
+      </div>
       <section className="hero">
         <div className="hero__container">
           <div className="hero__text">
@@ -183,7 +195,7 @@ const Home = () => {
           </div>
 
           <div className="hero__image">
-            <motion.div
+            <Motion.div
               className="hero__logo"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1, rotate: 360 }}
@@ -193,7 +205,7 @@ const Home = () => {
               }}
             >
               <img src={Logo} alt="Insper Blockchain Logo" />
-            </motion.div>
+            </Motion.div>
           </div>
         </div>
       </section>

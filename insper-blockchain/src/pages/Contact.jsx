@@ -5,6 +5,12 @@ const Contact = () => {
   const blocksRef = useRef([]);
 
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.scrollTo) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }
+  }, []);
+
+  useEffect(() => {
     const blocks = blocksRef.current;
     const animationStates = new Map();
     const springConfig = {
@@ -49,7 +55,6 @@ const Contact = () => {
         updateTransform(block, state.targetX, state.targetY);
         return;
       }
-
       const springForceX = deltaX * springConfig.stiffness;
       const springForceY = deltaY * springConfig.stiffness;
 
@@ -212,6 +217,12 @@ const Contact = () => {
 
   return (
     <div className="contact-wrapper">
+      <div className="contact-orbs" aria-hidden="true">
+        <div className="contact-orb contact-orb--1" />
+        <div className="contact-orb contact-orb--2" />
+        <div className="contact-orb contact-orb--3" />
+        <div className="contact-orb contact-orb--4" />
+      </div>
       <div className="contact">
         <h1 className="contact__title">Entre em Contato</h1>
         <p className="contact__subtitle">Conecte-se conosco através das nossas redes sociais</p>
