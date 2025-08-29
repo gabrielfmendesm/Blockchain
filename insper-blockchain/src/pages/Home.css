@@ -19,6 +19,9 @@
   opacity: 0.95;
   mix-blend-mode: normal;
   will-change: transform, left, top;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
 .orb--1 {
@@ -244,6 +247,30 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.hero__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  animation: logo-rotate 20s linear infinite;
+}
+
+@keyframes logo-rotate {
+  from {
+    transform: translateZ(0) rotate(0deg);
+  }
+  to {
+    transform: translateZ(0) rotate(360deg);
+  }
 }
 
 @keyframes fadeInUp {

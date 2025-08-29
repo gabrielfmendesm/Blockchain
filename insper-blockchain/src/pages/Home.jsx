@@ -221,11 +221,11 @@ const Home = () => {
           <div className="hero__image">
             <Motion.div
               className="hero__logo"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1, rotate: 360 }}
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
               transition={{
                 opacity: { duration: 1, delay: 0.5 },
-                rotate: { repeat: Infinity, duration: 15, ease: "linear" }
+                scale: { duration: 1.2, delay: 0.3, ease: "easeOut" }
               }}
             >
               <img src={Logo} alt="Insper Blockchain Logo" />
