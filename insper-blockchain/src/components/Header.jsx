@@ -133,6 +133,7 @@ const Header = () => {
           <a href="#home" className="header__nav-link">Home</a>
           <a href="#about" className="header__nav-link">About</a>
           <a href="#services" className="header__nav-link">Services</a>
+          <Link to="/events" className="header__nav-link">Eventos</Link>
           <a href="#contact" className="header__nav-link">Contact</a>
         </nav>
 
