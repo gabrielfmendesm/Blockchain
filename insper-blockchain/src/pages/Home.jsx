@@ -28,6 +28,7 @@ const Home = () => {
   const trackRef = useRef(null);
   const firstListRef = useRef(null);
   const aboutRef = useRef(null);
+  const partnersRef = useRef(null);
   const [isTyping, setIsTyping] = useState(false);
   const [isTyped, setIsTyped] = useState(false);
   const [hasAnimated, setHasAnimated] = useState(false);
@@ -36,6 +37,7 @@ const Home = () => {
   const [requestedTyping, setRequestedTyping] = useState(false);
   const [titleAnimated, setTitleAnimated] = useState(false);
   const [startAboutAnim, setStartAboutAnim] = useState(false);
+  const [startPartnersAnim, setStartPartnersAnim] = useState(false);
   const titleRef = useRef(null);
 
   const scrollToAbout = () => {
@@ -117,6 +119,28 @@ const Home = () => {
     return () => {
       obs.disconnect();
       if (timerId) clearTimeout(timerId);
+    };
+  }, []);
+
+  useEffect(() => {
+    const node = partnersRef.current;
+    if (!node) return;
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setStartPartnersAnim(true);
+            obs.disconnect();
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    obs.observe(node);
+    return () => {
+      obs.disconnect();
     };
   }, []);
 
@@ -210,7 +234,7 @@ const Home = () => {
         </div>
       </section>
 
-  <section className="partners">
+  <section className={`partners ${startPartnersAnim ? 'animate' : ''}`} ref={partnersRef}>
         <div className="partners__container">
           <h2 className="partners__title">Nossos Parceiros</h2>
           <div className="partners__marquee">
