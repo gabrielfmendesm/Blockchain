@@ -84,6 +84,7 @@ const Events = () => {
     let mo = null;
     let fallbackTimer = null;
     let animationEndListener = null;
+  const actionsEl = actionsRef.current;
 
   const startObserving = () => {
       if (io) return;
@@ -115,62 +116,54 @@ const Events = () => {
     };
 
   const scheduleStartAfterActionAnimation = () => {
-      const el = actionsRef.current;
-      if (!el) {
+      if (!actionsEl) {
         startObserving();
         return;
       }
 
-      const cs = window.getComputedStyle(el);
-      const delaysMs = parseTime(cs.animationDelay);
-      const durationsMs = parseTime(cs.animationDuration);
-      const totalMs = Math.max(...[...Array(1)].map(() => delaysMs + durationsMs));
-
+  const cs = window.getComputedStyle(actionsEl);
+  const delaysMs = parseTime(cs.animationDelay);
   const startAfterMs = Math.max(0, delaysMs - 40) + 80;
 
-  if (delaysMs > 10) {
+      if (delaysMs > 10) {
         fallbackTimer = setTimeout(() => {
           startObserving();
         }, startAfterMs);
-        
-        
+
         const onAnimStart = () => {
           if (fallbackTimer) clearTimeout(fallbackTimer);
           startObserving();
-          if (el) el.removeEventListener('animationstart', onAnimStart);
+          if (actionsEl) actionsEl.removeEventListener('animationstart', onAnimStart);
         };
-        el.addEventListener('animationstart', onAnimStart);
+        actionsEl.addEventListener('animationstart', onAnimStart);
       } else {
-        
         startObserving();
       }
     };
 
-    if (actionsRef.current && actionsRef.current.classList.contains('animate')) {
+    if (actionsEl && actionsEl.classList.contains('animate')) {
       scheduleStartAfterActionAnimation();
     } else {
-      
-      
-      if (actionsRef.current) {
+      if (actionsEl) {
         mo = new MutationObserver((mutations) => {
           for (const m of mutations) {
-            if (m.type === 'attributes' && actionsRef.current.classList.contains('animate')) {
+            if (m.type === 'attributes' && actionsEl.classList.contains('animate')) {
               scheduleStartAfterActionAnimation();
               if (mo) mo.disconnect();
               break;
             }
           }
         });
-        mo.observe(actionsRef.current, { attributes: true, attributeFilter: ['class'] });
+        mo.observe(actionsEl, { attributes: true, attributeFilter: ['class'] });
       }
-  fallbackTimer = setTimeout(() => startObserving(), 1200);
+      fallbackTimer = setTimeout(() => startObserving(), 1200);
     }
 
     return () => {
       if (io) io.disconnect();
       if (mo) mo.disconnect();
       if (fallbackTimer) clearTimeout(fallbackTimer);
-      if (animationEndListener && actionsRef.current) actionsRef.current.removeEventListener('animationend', animationEndListener);
+      if (animationEndListener && actionsEl) actionsEl.removeEventListener('animationend', animationEndListener);
     };
   }, [events]);
 
