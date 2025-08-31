@@ -198,6 +198,20 @@ const Home = () => {
   }, [isTyping]);
   return (
     <div className="home">
+      {/* Blockchain Particles */}
+      <div className="blockchain-particles">
+        {[...Array(15)].map((_, i) => (
+          <div
+            key={i}
+            className="particle"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              animationDelay: `${Math.random() * 8}s`,
+            }}
+          />
+        ))}
+      </div>
       <div className="bg-orbs" aria-hidden="true">
         <div className="orb orb--1" />
         <div className="orb orb--2" />

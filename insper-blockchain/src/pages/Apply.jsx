@@ -1,6 +1,6 @@
 import './Apply.css';
 import { motion as Motion } from "framer-motion";
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import Logo from "../assets/logo.svg";
 import {
   IoDocumentTextOutline,
@@ -11,12 +11,23 @@ import {
 
 const Apply = () => {
   const [startAnim, setStartAnim] = useState(false);
+  const [scrollY, setScrollY] = useState(0);
+  const heroRef = useRef(null);
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setStartAnim(true);
     }, 200);
     return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrollY(window.scrollY);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const phases = [
@@ -56,13 +67,31 @@ const Apply = () => {
         <div className="orb orb--5" />
       </div>
 
-      <section className="apply-hero">
+      {/* Blockchain Particles */}
+      <div className="blockchain-particles">
+        {[...Array(20)].map((_, i) => (
+          <div
+            key={i}
+            className="particle"
+            style={{
+              left: `${Math.random() * 100}%`,
+              animationDelay: `${Math.random() * 10}s`,
+              transform: `translateY(${scrollY * 0.5}px)`,
+            }}
+          />
+        ))}
+      </div>
+
+      <section className="apply-hero" ref={heroRef}>
         <div className="apply-hero__container">
           <Motion.div
             className="apply-hero__text"
             initial={{ opacity: 0, y: 50 }}
             animate={startAnim ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, ease: "easeOut" }}
+            style={{
+              transform: `translateY(${scrollY * 0.3}px)`,
+            }}
           >
             <h1 className="apply-hero__title">
               Nosso Processo Seletivo chegou!
@@ -80,11 +109,42 @@ const Apply = () => {
               opacity: { duration: 1, delay: 0.3 },
               scale: { duration: 1.2, delay: 0.1, ease: "easeOut" }
             }}
+            style={{
+              transform: `translateY(${scrollY * -0.2}px)`,
+            }}
           >
             <div className="apply-hero__logo">
               <img src={Logo} alt="Insper Blockchain Logo" />
             </div>
           </Motion.div>
+        </div>
+
+        {/* Animated Blockchain Links */}
+        <div className="blockchain-links">
+          <svg width="100%" height="200" viewBox="0 0 1200 200" className="links-svg">
+            <defs>
+              <linearGradient id="linkGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#f68b23" stopOpacity="0.3" />
+                <stop offset="50%" stopColor="#ff9a3c" stopOpacity="0.6" />
+                <stop offset="100%" stopColor="#f68b23" stopOpacity="0.3" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M0,100 Q300,50 600,100 T1200,100"
+              stroke="url(#linkGradient)"
+              strokeWidth="2"
+              fill="none"
+              className="animated-path"
+              style={{
+                transform: `translateY(${scrollY * 0.1}px)`,
+              }}
+            />
+            <circle cx="200" cy="80" r="4" fill="#f68b23" className="link-node" />
+            <circle cx="400" cy="120" r="4" fill="#ff9a3c" className="link-node" />
+            <circle cx="600" cy="90" r="4" fill="#f68b23" className="link-node" />
+            <circle cx="800" cy="110" r="4" fill="#ff9a3c" className="link-node" />
+            <circle cx="1000" cy="95" r="4" fill="#f68b23" className="link-node" />
+          </svg>
         </div>
       </section>
 
@@ -96,6 +156,9 @@ const Apply = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
+            style={{
+              transform: `translateY(${scrollY * 0.1}px)`,
+            }}
           >
             Etapas do Processo
           </Motion.h2>
@@ -110,6 +173,9 @@ const Apply = () => {
                 transition={{ duration: 0.6, delay: index * 0.2 }}
                 viewport={{ once: true }}
                 whileHover={{ y: -10, scale: 1.02 }}
+                style={{
+                  transform: `translateY(${scrollY * 0.05}px)`,
+                }}
               >
                 <div className="phase-card__icon" style={{ backgroundColor: phase.color }}>
                   <phase.icon />
@@ -130,6 +196,9 @@ const Apply = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
+            style={{
+              transform: `translateY(${scrollY * 0.08}px)`,
+            }}
           >
             <h2 className="apply-cta__title">Pronto para começar sua jornada?</h2>
             <p className="apply-cta__description">

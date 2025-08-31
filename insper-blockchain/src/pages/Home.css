@@ -2,6 +2,8 @@
   min-height: 100vh;
   background: #ffffff;
   position: relative;
+  overflow-x: hidden;
+  height: auto;
 }
 
 .bg-orbs {
@@ -777,5 +779,52 @@
   }
   .partners__track .partners__list + .partners__list {
     margin-left: 1rem;
+  }
+}
+
+.blockchain-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: linear-gradient(45deg, #f68b23, #ff9a3c);
+  border-radius: 50%;
+  opacity: 0;
+  animation: particle-fade-in 2s ease-in-out forwards, particle-float-static 15s linear infinite 2s;
+  will-change: transform;
+}
+
+@keyframes particle-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.3;
+  }
+}
+
+@keyframes particle-float-static {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  10% {
+    opacity: 0.3;
+  }
+  90% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-100vh) rotate(360deg);
+    opacity: 0;
   }
 }
