@@ -51,6 +51,12 @@ const Home = () => {
   };
 
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.scrollTo) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }
+  }, []);
+
+  useEffect(() => {
     hasAnimatedRef.current = hasAnimated;
   }, [hasAnimated]);
 

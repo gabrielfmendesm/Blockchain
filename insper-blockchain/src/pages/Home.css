@@ -16,7 +16,7 @@
   position: absolute;
   border-radius: 50%;
   filter: blur(18px);
-  opacity: 0.95;
+  opacity: 0;
   mix-blend-mode: normal;
   will-change: transform, left, top;
   backface-visibility: hidden;
@@ -30,7 +30,7 @@
   left: -10%;
   top: 5%;
   background: radial-gradient(circle at 30% 30%, rgba(246,139,35,0.95), rgba(255,154,60,0.85) 60%, rgba(255,154,60,0.0) 100%);
-  animation: float-1 18s ease-in-out infinite;
+  animation: fadeIn 2s ease-in-out forwards, float-1 18s ease-in-out infinite;
 }
 
 .orb--2 {
@@ -39,7 +39,7 @@
   right: -6%;
   top: 20%;
   background: radial-gradient(circle at 30% 30%, rgba(255,154,60,0.9), rgba(246,139,35,0.8) 60%, rgba(246,139,35,0.0) 100%);
-  animation: float-2 22s ease-in-out infinite;
+  animation: fadeIn 2s ease-in-out forwards, float-2 22s ease-in-out infinite;
 }
 
 .orb--3 {
@@ -48,7 +48,7 @@
   left: 10%;
   bottom: -8%;
   background: radial-gradient(circle at 30% 30%, rgba(246,139,35,0.88), rgba(255,154,60,0.75) 60%, rgba(255,154,60,0.0) 100%);
-  animation: float-3 26s ease-in-out infinite;
+  animation: fadeIn 2s ease-in-out forwards, float-3 26s ease-in-out infinite;
 }
 
 .orb--4 {
@@ -57,7 +57,7 @@
   right: 12%;
   bottom: 5%;
   background: radial-gradient(circle at 30% 30%, rgba(255,154,60,0.88), rgba(246,139,35,0.8) 60%, rgba(246,139,35,0.0) 100%);
-  animation: float-4 20s ease-in-out infinite;
+  animation: fadeIn 2s ease-in-out forwards, float-4 20s ease-in-out infinite;
 }
 
 .orb--5 {
@@ -68,8 +68,8 @@
   transform: translateX(-50%);
   background: radial-gradient(circle at 30% 30%, rgba(246,139,35,0.95), rgba(255,154,60,0.85) 60%, rgba(255,154,60,0.0) 100%);
   filter: blur(18px);
-  opacity: 0.95;
-  animation: float-5 24s ease-in-out infinite;
+  opacity: 0;
+  animation: fadeIn 2s ease-in-out forwards, float-5 24s ease-in-out infinite;
 }
 
 @keyframes float-1 {
@@ -108,6 +108,15 @@
   50% { transform: translateX(-50%) translateY(12vh) scale(0.99); }
   80% { transform: translateX(-50%) translateY(4vh) scale(1.02); }
   100% { transform: translateX(-50%) translateY(0) scale(1); }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.95;
+  }
 }
 
 .hero,

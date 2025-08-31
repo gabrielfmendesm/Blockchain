@@ -49,7 +49,7 @@
   position: absolute;
   border-radius: 50%;
   filter: blur(18px);
-  opacity: 0.95;
+  opacity: 0;
   will-change: transform, left, top;
 }
 
@@ -59,7 +59,7 @@
   left: -8%;
   top: 10%;
   background: radial-gradient(circle at 30% 30%, rgba(246,139,35,0.95), rgba(255,154,60,0.85) 60%, rgba(255,154,60,0) 100%);
-  animation: events-float-1 18s ease-in-out infinite;
+  animation: fadeIn 2s ease-in-out forwards, events-float-1 18s ease-in-out infinite;
 }
 
 .events-orb--2 {
@@ -68,7 +68,7 @@
   right: -6%;
   top: 25%;
   background: radial-gradient(circle at 30% 30%, rgba(255,154,60,0.9), rgba(246,139,35,0.8) 60%, rgba(246,139,35,0) 100%);
-  animation: events-float-2 22s ease-in-out infinite;
+  animation: fadeIn 2s ease-in-out forwards, events-float-2 22s ease-in-out infinite;
 }
 
 .events-orb--3 {
@@ -77,7 +77,7 @@
   left: 12%;
   bottom: -4%;
   background: radial-gradient(circle at 30% 30%, rgba(246,139,35,0.88), rgba(255,154,60,0.75) 60%, rgba(255,154,60,0) 100%);
-  animation: events-float-3 26s ease-in-out infinite;
+  animation: fadeIn 2s ease-in-out forwards, events-float-3 26s ease-in-out infinite;
 }
 
 .events-orb--4 {
@@ -86,7 +86,7 @@
   right: 10%;
   bottom: 8%;
   background: radial-gradient(circle at 30% 30%, rgba(255,154,60,0.88), rgba(246,139,35,0.8) 60%, rgba(246,139,35,0) 100%);
-  animation: events-float-4 20s ease-in-out infinite;
+  animation: fadeIn 2s ease-in-out forwards, events-float-4 20s ease-in-out infinite;
 }
 
 @keyframes events-float-1 {
@@ -119,6 +119,15 @@
   100% { transform: translate(0, 0) scale(1); }
 }
 
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+
 .events__title {
   font-size: clamp(3rem, 7vw, 5rem);
   font-weight: 700;
@@ -133,8 +142,6 @@
   line-height: 1.1;
   animation: fadeInUp 1s ease 0.5s forwards;
 }
-
-
 
 .event__item.animate {
   opacity: 0;

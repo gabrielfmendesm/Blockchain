@@ -35,7 +35,7 @@
   position: absolute;
   border-radius: 50%;
   filter: blur(16px);
-  opacity: 0.9;
+  opacity: 0;
   will-change: transform, left, top;
 }
 
@@ -45,7 +45,7 @@
   left: -6%;
   top: 6%;
   background: radial-gradient(circle at 30% 30%, rgba(246,139,35,0.95), rgba(255,154,60,0.85) 60%, rgba(255,154,60,0) 100%);
-  animation: contact-float-1 20s ease-in-out infinite;
+  animation: fadeIn 2s ease-in-out forwards, contact-float-1 20s ease-in-out infinite;
 }
 
 .contact-orb--2 {
@@ -54,7 +54,7 @@
   right: -8%;
   top: 18%;
   background: radial-gradient(circle at 30% 30%, rgba(255,154,60,0.92), rgba(246,139,35,0.82) 60%, rgba(246,139,35,0) 100%);
-  animation: contact-float-2 24s ease-in-out infinite;
+  animation: fadeIn 2s ease-in-out forwards, contact-float-2 24s ease-in-out infinite;
 }
 
 .contact-orb--3 {
@@ -63,7 +63,7 @@
   left: 8%;
   bottom: -6%;
   background: radial-gradient(circle at 30% 30%, rgba(246,139,35,0.92), rgba(255,154,60,0.78) 60%, rgba(255,154,60,0) 100%);
-  animation: contact-float-3 22s ease-in-out infinite;
+  animation: fadeIn 2s ease-in-out forwards, contact-float-3 22s ease-in-out infinite;
 }
 
 .contact-orb--4 {
@@ -72,7 +72,7 @@
   right: 16%;
   bottom: 6%;
   background: radial-gradient(circle at 30% 30%, rgba(255,154,60,0.9), rgba(246,139,35,0.78) 60%, rgba(246,139,35,0) 100%);
-  animation: contact-float-4 26s ease-in-out infinite;
+  animation: fadeIn 2s ease-in-out forwards, contact-float-4 26s ease-in-out infinite;
 }
 
 @keyframes contact-float-1 {
@@ -103,6 +103,15 @@
   25% { transform: translate(4vw,-6vh) scale(0.98); }
   50% { transform: translate(-6vw,6vh) scale(1.03); }
   100% { transform: translate(0,0) scale(1); }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.9;
+  }
 }
 
 .contact__title {
