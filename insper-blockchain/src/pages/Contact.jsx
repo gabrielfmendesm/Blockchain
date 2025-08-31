@@ -212,6 +212,14 @@ const Contact = () => {
       title: 'Acompanhe nosso conteúdo',
       subtitle: 'Veja nossas novidades',
       showArrow: true
+    },
+    {
+      name: 'GitHub',
+      link: 'https://github.com/BlockchainInsper',
+      icon: '💻',
+      title: 'Explore nossos projetos',
+      subtitle: 'Contribua com o código',
+      showArrow: true
     }
   ];
 

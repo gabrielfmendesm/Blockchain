@@ -128,6 +128,54 @@
   }
 }
 
+[class*="events-orb--dynamic"] {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(18px);
+  opacity: 0;
+  will-change: transform, left, top;
+  background: radial-gradient(circle at 30% 30%, rgba(246,139,35,0.85), rgba(255,154,60,0.75) 60%, rgba(255,154,60,0) 100%);
+  animation: fadeIn 2s ease-in-out forwards, events-float-dynamic 20s ease-in-out infinite;
+}
+
+@keyframes events-float-dynamic {
+  0% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(5vw, 3vh) scale(1.01); }
+  50% { transform: translate(2vw, 8vh) scale(0.99); }
+  75% { transform: translate(-4vw, 5vh) scale(1.005); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.events-orb--dynamic-1 {
+  background: radial-gradient(circle at 30% 30%, rgba(255,154,60,0.8), rgba(246,139,35,0.7) 60%, rgba(246,139,35,0) 100%);
+  animation: fadeIn 2s ease-in-out forwards, events-float-dynamic 22s ease-in-out infinite;
+}
+
+.events-orb--dynamic-2 {
+  background: radial-gradient(circle at 30% 30%, rgba(246,139,35,0.75), rgba(255,154,60,0.65) 60%, rgba(255,154,60,0) 100%);
+  animation: fadeIn 2s ease-in-out forwards, events-float-dynamic 24s ease-in-out infinite;
+}
+
+.events-orb--dynamic-3 {
+  background: radial-gradient(circle at 30% 30%, rgba(255,154,60,0.7), rgba(246,139,35,0.6) 60%, rgba(246,139,35,0) 100%);
+  animation: fadeIn 2s ease-in-out forwards, events-float-dynamic 26s ease-in-out infinite;
+}
+
+.events-orb--dynamic-4 {
+  background: radial-gradient(circle at 30% 30%, rgba(246,139,35,0.8), rgba(255,154,60,0.7) 60%, rgba(255,154,60,0) 100%);
+  animation: fadeIn 2s ease-in-out forwards, events-float-dynamic 20s ease-in-out infinite;
+}
+
+.events-orb--dynamic-5 {
+  background: radial-gradient(circle at 30% 30%, rgba(255,154,60,0.75), rgba(246,139,35,0.65) 60%, rgba(246,139,35,0) 100%);
+  animation: fadeIn 2s ease-in-out forwards, events-float-dynamic 28s ease-in-out infinite;
+}
+
+.events-orb--dynamic-6 {
+  background: radial-gradient(circle at 30% 30%, rgba(246,139,35,0.7), rgba(255,154,60,0.6) 60%, rgba(255,154,60,0) 100%);
+  animation: fadeIn 2s ease-in-out forwards, events-float-dynamic 30s ease-in-out infinite;
+}
+
 .events__title {
   font-size: clamp(3rem, 7vw, 5rem);
   font-weight: 700;

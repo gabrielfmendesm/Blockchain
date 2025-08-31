@@ -5,6 +5,77 @@ const Events = () => {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [dynamicOrbs, setDynamicOrbs] = useState([]);
+
+  const generateDynamicOrbs = (eventCount) => {
+    const baseOrbs = 4;
+    const additionalOrbs = Math.max(0, Math.ceil((eventCount - 3) / 1) * 2);
+    const totalOrbs = Math.min(baseOrbs + additionalOrbs, 10);
+
+    const orbs = [];
+    for (let i = 1; i <= totalOrbs; i++) {
+      const isDynamic = i > baseOrbs;
+      const dynamicIndex = i - baseOrbs;
+
+      let position, size, animationDelay;
+
+      if (isDynamic) {
+        // Posiciona orbs dinâmicos apenas no meio da página (30% a 70% da altura)
+        const middlePositions = [
+          { left: `${15 + (dynamicIndex * 12)}%`, top: `${35 + (dynamicIndex * 8)}%` },
+          { right: `${18 + (dynamicIndex * 14)}%`, top: `${42 + (dynamicIndex * 10)}%` },
+          { left: `${25 + (dynamicIndex * 16)}%`, top: `${50 + (dynamicIndex * 6)}%` },
+          { right: `${12 + (dynamicIndex * 18)}%`, top: `${58 + (dynamicIndex * 8)}%` },
+          { left: `${35 + (dynamicIndex * 14)}%`, top: `${45 + (dynamicIndex * 12)}%` },
+          { right: `${28 + (dynamicIndex * 16)}%`, top: `${52 + (dynamicIndex * 10)}%` },
+        ];
+
+        const sizes = [
+          { width: '140px', height: '140px' },
+          { width: '110px', height: '110px' },
+          { width: '160px', height: '160px' },
+          { width: '90px', height: '90px' },
+          { width: '130px', height: '130px' },
+          { width: '170px', height: '170px' },
+        ];
+
+        position = middlePositions[(dynamicIndex - 1) % middlePositions.length];
+        size = sizes[(dynamicIndex - 1) % sizes.length];
+        animationDelay = 0.5 + (dynamicIndex * 0.3);
+      }
+
+      orbs.push({
+        id: i,
+        isDynamic,
+        position,
+        size,
+        animationDelay
+      });
+    }
+
+    return orbs;
+  };
+
+  const fetchEvents = async () => {
+    try {
+      const response = await fetch('http://localhost:8000/api/events');
+      if (!response.ok) {
+        throw new Error('Failed to fetch events');
+      }
+      const data = await response.json();
+      setEvents(data);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const decodeBase64Image = (base64String) => {
+    if (!base64String) return '';
+    if (base64String.startsWith('data:')) return base64String;
+    return `data:image/jpeg;base64,${base64String}`;
+  };
 
   useEffect(() => {
     fetchEvents();
@@ -167,33 +238,17 @@ const Events = () => {
     };
   }, [events]);
 
-  const fetchEvents = async () => {
-    try {
-      const response = await fetch('http://localhost:8000/api/events');
-      if (!response.ok) {
-        throw new Error('Failed to fetch events');
-      }
-      const data = await response.json();
-      setEvents(data);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const decodeBase64Image = (base64String) => {
-    if (!base64String) return '';
-    if (base64String.startsWith('data:')) return base64String;
-    return `data:image/jpeg;base64,${base64String}`;
-  };
-
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingEvent, setEditingEvent] = useState(null);
   const [formTitle, setFormTitle] = useState('');
   const [formSubtitle, setFormSubtitle] = useState('');
   const [formImageFile, setFormImageFile] = useState(null);
   const [formImagePreview, setFormImagePreview] = useState(null);
+
+  useEffect(() => {
+    const newDynamicOrbs = generateDynamicOrbs(events.length);
+    setDynamicOrbs(newDynamicOrbs);
+  }, [events.length]);
 
   const openCreateModal = () => {
     setEditingEvent(null);
@@ -309,6 +364,22 @@ const Events = () => {
         <div className="events-orb events-orb--2" />
         <div className="events-orb events-orb--3" />
         <div className="events-orb events-orb--4" />
+        {dynamicOrbs.slice(4).map((orb) => (
+          <div
+            key={`dynamic-orb-${orb.id}`}
+            className={`events-orb events-orb--dynamic-${orb.id}`}
+            style={{
+              width: orb.size?.width || '120px',
+              height: orb.size?.height || '120px',
+              left: orb.position?.left,
+              right: orb.position?.right,
+              top: orb.position?.top,
+              bottom: orb.position?.bottom,
+              animationDelay: `${orb.animationDelay || 0}s`,
+              transition: 'opacity 0.5s ease-in-out'
+            }}
+          />
+        ))}
       </div>
   <div ref={eventsRef} className="events">
   <h1 ref={titleRef} className="events__title">Eventos</h1>
