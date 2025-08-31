@@ -130,10 +130,10 @@ const Header = () => {
         </div>
 
         <nav className="header__nav">
-          <a href="#home" className="header__nav-link">Home</a>
+          <Link to="/" className="header__nav-link">Home</Link>
           <a href="#about" className="header__nav-link">About</a>
-          <a href="#services" className="header__nav-link">Services</a>
-          <a href="#contact" className="header__nav-link">Contact</a>
+          <Link to="/events" className="header__nav-link">Eventos</Link>
+          <Link to="/contact" className="header__nav-link">Contato</Link>
         </nav>
 
         <div className="header__right">

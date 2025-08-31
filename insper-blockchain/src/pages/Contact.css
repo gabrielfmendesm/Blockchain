@@ -23,7 +23,6 @@
   padding-top: 2rem;
 }
 
-/* Independent background orbs for Contact page (max 4) */
 .contact-orbs {
   position: absolute;
   inset: 0;
@@ -117,7 +116,7 @@
   background-clip: text;
   opacity: 0;
   animation: fadeInUp 1s ease 0.5s forwards;
-  margin-top: 6.65rem;
+  margin-top: 6.75rem;
   line-height: 1.1;
 }
 
