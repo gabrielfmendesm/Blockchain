@@ -8,14 +8,17 @@
   margin: var(--header-margin, 0);
   background: transparent;
   transition: none;
+  color-scheme: light;
+  --text-primary: #2c3e50;
+  --text-secondary: #6c757d;
 }
 
 .header::before {
   content: '';
   position: absolute;
   top: 0.5rem;
-  left: var(--dynamic-left-offset, 26rem);
-  right: var(--dynamic-right-offset, 26rem);
+  left: var(--pill-left, var(--dynamic-left-offset, 26rem));
+  right: var(--pill-right, var(--dynamic-right-offset, 26rem));
   bottom: 0.5rem;
   background: rgba(255, 255, 255, var(--header-opacity, 0));
   backdrop-filter: blur(var(--header-blur, 0)) saturate(180%);

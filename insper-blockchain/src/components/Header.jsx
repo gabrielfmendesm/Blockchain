@@ -10,6 +10,8 @@ const Header = () => {
   const [isRepositioning, setIsRepositioning] = useState(false);
   const [showCircularHeader, setShowCircularHeader] = useState(false);
   const headerRef = useRef(null);
+  const leftRef = useRef(null);
+  const rightRef = useRef(null);
 
   const easeInOutQuad = (t) => {
     return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
@@ -28,6 +30,8 @@ const Header = () => {
 
       setIsRepositioning(shouldApplyEffect && currentScrollY > 0);
       setShowCircularHeader(shouldApplyEffect && currentScrollY > 0);
+
+      requestAnimationFrame(updatePillBounds);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -53,7 +57,10 @@ const Header = () => {
     window.addEventListener('resize', updateHeaderOffset);
     let ro;
     if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(updateHeaderOffset);
+      ro = new ResizeObserver(() => {
+        updateHeaderOffset();
+        updatePillBounds();
+      });
       if (headerRef.current) ro.observe(headerRef.current);
     }
 
@@ -62,6 +69,21 @@ const Header = () => {
       if (ro) ro.disconnect();
     };
   }, []);
+
+  function updatePillBounds() {
+    const headerEl = headerRef.current;
+    const leftEl = leftRef.current;
+    const rightEl = rightRef.current;
+    if (!headerEl || !leftEl || !rightEl) return;
+    const headerRect = headerEl.getBoundingClientRect();
+    const leftRect = leftEl.getBoundingClientRect();
+    const rightRect = rightEl.getBoundingClientRect();
+    const margin = 12;
+    const leftOffset = Math.max(8, Math.round(leftRect.left - headerRect.left) - margin);
+    const rightOffset = Math.max(8, Math.round(headerRect.right - rightRect.right) - margin);
+    headerEl.style.setProperty('--pill-left', `${leftOffset}px`);
+    headerEl.style.setProperty('--pill-right', `${rightOffset}px`);
+  }
 
   const repositionProgress = isRepositioning ? Math.min(scrollY / 80, 1) : 0;
   const headerProgress = isRepositioning ? Math.max(0, Math.min(scrollY / 150, 1)) : 0;
@@ -116,7 +138,7 @@ const Header = () => {
       }}
     >
       <div className="header__container">
-        <div className="header__left">
+        <div ref={leftRef} className="header__left">
           <div className="header__logo">
             <img
               src={Logo}
@@ -140,7 +162,7 @@ const Header = () => {
           <Link to="/contact" className="header__nav-link">Contato</Link>
         </nav>
 
-        <div className="header__right">
+        <div ref={rightRef} className="header__right">
           <Link to="/contact" className="header__signin-btn">
             Contato
           </Link>
