@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import './Header.css';
 import Logo from '../assets/logo.svg';
+import { useAuth } from '../context/AuthContext';
 
 const Header = () => {
   const [scrollY, setScrollY] = useState(0);
@@ -91,6 +92,8 @@ const Header = () => {
 
   const textVisible = textScale > 0.01 && textOpacity > 0.05;
 
+  const { isAdmin, token, username, logout } = useAuth();
+
   return (
     <header
       ref={headerRef}
@@ -133,7 +136,7 @@ const Header = () => {
           <Link to="/" className="header__nav-link">Home</Link>
           <a href="#about" className="header__nav-link">About</a>
           <Link to="/projects" className="header__nav-link">Projetos</Link>
-          <Link to="/events" className="header__nav-link">Eventos</Link>
+          <Link to="/contents" className="header__nav-link">Conteúdos</Link>
           <Link to="/contact" className="header__nav-link">Contato</Link>
         </nav>
 
@@ -141,6 +144,16 @@ const Header = () => {
           <Link to="/contact" className="header__signin-btn">
             Contato
           </Link>
+          {(isAdmin || token) && (
+            <button
+              className="header__signin-btn"
+              onClick={() => logout()}
+              title={username ? `Sair (${username})` : 'Sair'}
+              style={{ marginLeft: '0.5rem' }}
+            >
+              Sair
+            </button>
+          )}
         </div>
       </div>
     </header>

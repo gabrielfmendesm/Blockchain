@@ -145,13 +145,13 @@
   transition: none;
   position: relative;
   z-index: 3;
+  gap: 0.5rem;
 }
 
 .header__signin-btn {
   background: linear-gradient(135deg, #f68b23, #ff9a3c);
   color: white;
   border: none;
-  padding: 0.75rem 1.5rem;
   border-radius: 25px;
   font-weight: 600;
   cursor: pointer;
@@ -162,6 +162,15 @@
   z-index: 10;
   transform: translateZ(0);
   overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-sizing: border-box;
+  appearance: none;
+  height: 44px;
+  padding: 0 1.5rem;
+  min-width: 120px;
 }
 
 .header__signin-btn::before {
@@ -230,7 +239,8 @@
   }
   
   .header__signin-btn {
-    padding: 0.6rem 1.2rem;
+    height: 40px;
+    padding: 0 1.2rem;
     font-size: 0.85rem;
   }
 }
