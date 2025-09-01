@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+
 const API_BASE = 'http://localhost:8000/api';
 const TOKEN_KEY = 'auth.token';
 
