@@ -1,6 +1,7 @@
 import './Home.css';
 import { motion as Motion } from "framer-motion";
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import useTheme from '../hooks/useTheme'
 import Logo from "../assets/logo.svg";
 import LogoRed from "../assets/logo-red.svg";
@@ -9,6 +10,7 @@ import {
   IoEye,
   IoCompass,
 } from 'react-icons/io5';
+import { IoBriefcaseOutline, IoTrendingUpOutline, IoCodeSlashOutline } from 'react-icons/io5';
 import Insper from "../assets/partners/insper.jpeg";
 import AboutImage from "../assets/about/insper.jpeg";
 import MercadoBTC from "../assets/partners/mercado_bitcoin.jpeg";
@@ -31,6 +33,8 @@ const Home = () => {
   const firstListRef = useRef(null);
   const aboutRef = useRef(null);
   const partnersRef = useRef(null);
+  const areasRef = useRef(null);
+  const areasGridRef = useRef(null);
   const [isTyping, setIsTyping] = useState(false);
   const [isTyped, setIsTyped] = useState(false);
   const [hasAnimated, setHasAnimated] = useState(false);
@@ -40,8 +44,12 @@ const Home = () => {
   const [titleAnimated, setTitleAnimated] = useState(false);
   const [startAboutAnim, setStartAboutAnim] = useState(false);
   const [startPartnersAnim, setStartPartnersAnim] = useState(false);
+  const [startAreasAnim, setStartAreasAnim] = useState(false);
   const titleRef = useRef(null);
   const theme = useTheme();
+  const location = useLocation();
+  const [ready, setReady] = useState(false);
+  const [heroReady, setHeroReady] = useState(false);
 
   const scrollToAbout = () => {
   setStartAboutAnim(true);
@@ -53,11 +61,37 @@ const Home = () => {
     }
   };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
+      const prev = window.history.scrollRestoration;
+      window.history.scrollRestoration = 'manual';
+      return () => { window.history.scrollRestoration = prev; };
+    }
+  }, []);
+
+  useLayoutEffect(() => {
     if (typeof window !== 'undefined' && window.scrollTo) {
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     }
+    requestAnimationFrame(() => setReady(true));
   }, []);
+
+  useEffect(() => {
+    const t = setTimeout(() => setHeroReady(true), 1000);
+    return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    if (!location || !location.hash) return;
+    const id = location.hash.replace('#', '');
+    const el = document.getElementById(id);
+    if (el && typeof el.scrollIntoView === 'function') {
+      requestAnimationFrame(() => {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setHeroReady(true);
+      });
+    }
+  }, [location]);
 
   useEffect(() => {
     hasAnimatedRef.current = hasAnimated;
@@ -96,6 +130,7 @@ const Home = () => {
   }, []);
 
   useEffect(() => {
+    if (!ready) return;
     const node = aboutRef.current;
     if (!node) return;
 
@@ -107,7 +142,7 @@ const Home = () => {
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (heroReady && entry.isIntersecting) {
             setStartAboutAnim(true);
             setRequestedTyping(true);
             const startAfter = Math.max(titleDelay + titleDuration - lead, 0);
@@ -129,29 +164,58 @@ const Home = () => {
       obs.disconnect();
       if (timerId) clearTimeout(timerId);
     };
-  }, []);
+  }, [location.hash, heroReady, ready]);
 
   useEffect(() => {
+    if (!ready) return;
     const node = partnersRef.current;
     if (!node) return;
 
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (heroReady && entry.isIntersecting) {
             setStartPartnersAnim(true);
             obs.disconnect();
           }
         });
       },
-      { threshold: 0.3 }
+      { threshold: 0.25, rootMargin: '0px 0px -8%' }
     );
 
     obs.observe(node);
-    return () => {
-      obs.disconnect();
-    };
-  }, []);
+    return () => obs.disconnect();
+  }, [location.hash, heroReady, ready]);
+
+  // no fallback trigger for partners; relies on IntersectionObserver only
+
+  useEffect(() => {
+    if (!ready) return;
+    const node = areasRef.current;
+    if (!node) return;
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (heroReady && entry.isIntersecting && startAboutAnim) {
+            const delay = 500;
+            setTimeout(() => setStartAreasAnim(true), delay);
+            obs.disconnect();
+          }
+        });
+      },
+      { threshold: 0.25, rootMargin: '0px 0px -8%' }
+    );
+
+    obs.observe(node);
+    return () => obs.disconnect();
+  }, [startAboutAnim, heroReady, location.hash, ready]);
+
+  // no fallback trigger for areas; relies on IntersectionObserver only
+
+  const scrollToAreas = () => {
+    areasGridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
 
   useEffect(() => {
     const el = titleRef.current;
@@ -206,7 +270,7 @@ const Home = () => {
         <div className="orb orb--2" />
         <div className="orb orb--3" />
         <div className="orb orb--4" />
-  <div className="orb orb--5" />
+        <div className="orb orb--5" />
       </div>
       <section className="hero">
         <div className="hero__container">
@@ -243,7 +307,7 @@ const Home = () => {
         </div>
       </section>
 
-  <section className={`partners ${startPartnersAnim ? 'animate' : ''}`} ref={partnersRef}>
+  <section className={`partners ${startPartnersAnim && heroReady ? 'animate' : ''}`} ref={partnersRef}>
         <div className="partners__container">
           <h2 className="partners__title">Nossos Parceiros</h2>
           <div className="partners__marquee">
@@ -377,7 +441,7 @@ const Home = () => {
         </div>
       </section>
 
-      <section id="about" className={`about ${startAboutAnim ? 'animate' : ''}`} ref={aboutRef}>
+      <section id="about" className={`about ${startAboutAnim && heroReady ? 'animate' : ''}`} ref={aboutRef}>
         <div className="about__container">
           <div>
             <h2 className="about__title" ref={titleRef}>
@@ -448,6 +512,48 @@ const Home = () => {
             </div>
           </div>
         </div>
+      </section>
+
+      <section id="areas" className={`areas ${startAreasAnim && heroReady ? 'animate' : ''}`} ref={areasRef}>
+        <div className="areas__container">
+          <h2 className="areas__title">Conheça nossas áreas!</h2>
+          <p className="areas__subtitle">Estamos estruturados em áreas de estudo e áreas administrativas</p>
+
+
+          <div className="areas__grid" ref={areasGridRef}>
+            <article className="area-card" style={{ ['--i']: 0 }}>
+              <div className="area-card__icon"><IoBriefcaseOutline /></div>
+              <h3 className="area-card__title">Business</h3>
+              <p className="area-card__text">Estudo das aplicações da tecnologia blockchain, atuações nas diversas áreas e empresas e elaboração de possíveis real cases.</p>
+              <div className="area-card__tags">
+                <span className="area-tag">Casos reais</span>
+                <span className="area-tag">Aplicações</span>
+                <span className="area-tag">Empresas</span>
+              </div>
+            </article>
+            <article className="area-card" style={{ ['--i']: 1 }}>
+              <div className="area-card__icon"><IoTrendingUpOutline /></div>
+              <h3 className="area-card__title">Finance</h3>
+              <p className="area-card__text">Estudo do mercado de criptoativos, tecnologia blockchain no mercado financeiro e possíveis estratégias elaboradas.</p>
+              <div className="area-card__tags">
+                <span className="area-tag">Criptoativos</span>
+                <span className="area-tag">Mercado</span>
+                <span className="area-tag">Estratégias</span>
+              </div>
+            </article>
+            <article className="area-card" style={{ ['--i']: 2 }}>
+              <div className="area-card__icon"><IoCodeSlashOutline /></div>
+              <h3 className="area-card__title">Tech</h3>
+              <p className="area-card__text">Estudo da tecnologia blockchain na parte técnica, smart-contracts, dApps, softwares e criptografia.</p>
+              <div className="area-card__tags">
+                <span className="area-tag">Smart Contracts</span>
+                <span className="area-tag">dApps</span>
+                <span className="area-tag">Criptografia</span>
+              </div>
+            </article>
+          </div>
+        </div>
+        { /* Orbs da seção Áreas removidos conforme solicitado */ }
       </section>
     </div>
   );

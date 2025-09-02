@@ -142,27 +142,26 @@ const Header = () => {
     >
       <div className="header__container">
         <div ref={leftRef} className="header__left">
-          <div className="header__logo">
+          <Link to="/" aria-label="Ir para a Home" className="header__logo">
             <img
               src={theme === 'red' ? LogoRed : Logo}
               alt="Blockchain Insper Logo"
               className="header__logo-img"
             />
-          </div>
+          </Link>
           {textVisible && (
-            <div className="header__brand-text">
+            <Link to="/" className="header__brand-text" aria-label="Ir para a Home">
               <span className="header__brand-main">Blockchain</span>
               <span className="header__brand-sub">Insper</span>
-            </div>
+            </Link>
           )}
         </div>
 
         <nav className="header__nav">
-          <Link to="/" className="header__nav-link">Home</Link>
-          <a href="#about" className="header__nav-link">About</a>
+          <a href="#about" className="header__nav-link">Sobre</a>
           <Link to="/projects" className="header__nav-link">Projetos</Link>
           <Link to="/contents" className="header__nav-link">Conteúdos</Link>
-          <Link to="/contact" className="header__nav-link">Contato</Link>
+          <Link to="/library" className="header__nav-link">Biblioteca</Link>
         </nav>
 
         <div ref={rightRef} className="header__right">

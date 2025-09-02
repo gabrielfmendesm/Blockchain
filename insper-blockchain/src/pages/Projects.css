@@ -4,7 +4,7 @@
   position: relative;
 }
 
-.bg-orbs {
+.projects-wrapper .bg-orbs {
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -19,7 +19,7 @@
   overflow-x: hidden;
 }
 
-.orb {
+.projects-wrapper .orb {
   position: absolute;
   border-radius: 50%;
   filter: blur(18px);
@@ -31,7 +31,7 @@
   transform: translateZ(0);
 }
 
-.orb--1 {
+.projects-wrapper .orb--1 {
   width: 420px;
   height: 420px;
   left: -10%;
@@ -40,7 +40,7 @@
   animation: fadeIn 2s ease-in-out forwards, float-1 18s ease-in-out infinite;
 }
 
-.orb--2 {
+.projects-wrapper .orb--2 {
   width: 300px;
   height: 300px;
   right: -6%;
@@ -49,7 +49,7 @@
   animation: fadeIn 2s ease-in-out forwards, float-2 22s ease-in-out infinite;
 }
 
-.orb--3 {
+.projects-wrapper .orb--3 {
   width: 360px;
   height: 360px;
   left: 10%;
@@ -58,7 +58,7 @@
   animation: fadeIn 2s ease-in-out forwards, float-3 26s ease-in-out infinite;
 }
 
-.orb--4 {
+.projects-wrapper .orb--4 {
   width: 220px;
   height: 220px;
   right: 12%;
@@ -67,7 +67,7 @@
   animation: fadeIn 2s ease-in-out forwards, float-4 20s ease-in-out infinite;
 }
 
-.orb--5 {
+.projects-wrapper .orb--5 {
   width: 180px;
   height: 180px;
   left: 50%;

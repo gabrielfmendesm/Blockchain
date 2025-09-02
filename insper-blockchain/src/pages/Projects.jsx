@@ -1,6 +1,6 @@
 import './Projects.css';
 import { motion as Motion } from "framer-motion";
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import Ambev from "../assets/projects/ambev.jpeg";
 import Precatorios from "../assets/projects/precatorios.jpeg";
@@ -51,10 +51,35 @@ const Projects = () => {
 
   const sectionRefs = useRef([]);
 
-  useEffect(() => {
+  const [ready, setReady] = useState(false);
+  const [heroReady, setHeroReady] = useState(false);
+  const [hasUserScrolled, setHasUserScrolled] = useState(false);
+  const hasScrolledRef = useRef(false);
+  useLayoutEffect(() => {
+    if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
+      const prev = window.history.scrollRestoration;
+      window.history.scrollRestoration = 'manual';
+      // restore on unmount
+      return () => { window.history.scrollRestoration = prev; };
+    }
+  }, []);
+
+  useLayoutEffect(() => {
     if (typeof window !== 'undefined' && window.scrollTo) {
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     }
+    requestAnimationFrame(() => setReady(true));
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (!hasScrolledRef.current) {
+        hasScrolledRef.current = true;
+        setHasUserScrolled(true);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
@@ -87,6 +112,7 @@ const Projects = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsTyping(true);
+      setHeroReady(true);
     }, 1000);
 
     return () => clearTimeout(timer);
@@ -107,8 +133,8 @@ const Projects = () => {
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const delay = index === 0 ? 1000 : 0;
+            if (heroReady && entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+              const delay = index === 0 ? 250 : 0;
               setTimeout(() => {
                 setAnimatedSections(prev => new Set([...prev, index]));
               }, delay);
@@ -116,16 +142,17 @@ const Projects = () => {
             }
           });
         },
-        { threshold: 0.3 }
+        { threshold: [0, 0.35, 0.6], root: null, rootMargin: '0px 0px -20%' }
       );
-      observer.observe(ref);
+      // Defer observe to next frame to avoid premature triggers during layout
+      requestAnimationFrame(() => observer.observe(ref));
       return observer;
     });
 
     return () => {
       observers.forEach(obs => obs?.disconnect());
     };
-  }, []);
+  }, [ready, heroReady]);
 
   return (
     <div className="projects-wrapper">
@@ -161,7 +188,7 @@ const Projects = () => {
                 <div
                   key={index}
                   ref={el => sectionRefs.current[index] = el}
-                  className={`project-section ${isAnimated ? 'animate' : ''} ${isEven ? 'even' : 'odd'}`}
+                  className={`project-section ${isAnimated && heroReady ? 'animate' : ''} ${isEven ? 'even' : 'odd'}`}
                 >
                   <div className="project-container">
                     <div className={`project-content ${isEven ? 'content-left' : 'content-right'}`}>
