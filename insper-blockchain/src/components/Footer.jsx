@@ -169,10 +169,9 @@ export default function Footer() {
         <nav className="footer__links ft-animate" aria-label="Links rápidos">
           <span className="footer__group-title">Links Rápidos</span>
           <Link to="/" className="footer__link">Home</Link>
-          <Link to="/#about" className="footer__link">Sobre Nós</Link>
-          <Link to="/#areas" className="footer__link">Áreas</Link>
           <Link to="/projects" className="footer__link">Projetos</Link>
           <Link to="/contents" className="footer__link">Conteúdos</Link>
+          <Link to="/library" className="footer__link">Biblioteca</Link>
           <Link to="/contact" className="footer__link">Contato</Link>
         </nav>
 

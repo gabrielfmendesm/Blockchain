@@ -6,6 +6,7 @@ import ScrollToTop from './components/ScrollToTop'
 import Home from './pages/Home'
 import Contact from './pages/Contact'
 import Contents from './pages/Contents'
+import Library from './pages/Library'
 import Projects from './pages/Projects'
 import Login from './pages/Login'
 import { AuthProvider } from './context/AuthContext'
@@ -23,6 +24,7 @@ function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/contents" element={<Contents />} />
+          <Route path="/library" element={<Library />} />
           <Route path="/login" element={<Login />} />
         </Routes>
         <Footer />

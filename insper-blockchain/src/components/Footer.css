@@ -99,6 +99,30 @@
 
 .footer__bottom span { line-height: 1.2; display: block; }
 
+@media (max-width: 1100px) {
+  .footer__container { 
+    grid-template-columns: 1fr 1fr; 
+    gap: 2rem;
+  }
+  .footer__brand { 
+    grid-column: 1 / -1; 
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer__container { 
+    grid-template-columns: 1fr; 
+    gap: 1.5rem; 
+  }
+  .footer { padding: 2.5rem 1.25rem 0; }
+  .footer__bottom { text-align: center; }
+  .footer__brand { 
+    grid-column: 1; 
+    margin-bottom: 1rem;
+  }
+}
+
 @media (max-width: 900px) {
   .footer__container { grid-template-columns: 1fr; gap: 1.25rem; }
   .footer { padding: 2.5rem 1.25rem 0; }

@@ -170,10 +170,9 @@ const Header = () => {
           </Link>
           {(isAdmin || token) && (
             <button
-              className="header__signin-btn"
+              className="header__logout-btn"
               onClick={() => logout()}
               title={username ? `Sair (${username})` : 'Sair'}
-              style={{ marginLeft: '0.5rem' }}
             >
               Sair
             </button>
