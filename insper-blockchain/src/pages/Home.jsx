@@ -1,7 +1,9 @@
 import './Home.css';
 import { motion as Motion } from "framer-motion";
 import { useEffect, useRef, useState } from 'react';
+import useTheme from '../hooks/useTheme'
 import Logo from "../assets/logo.svg";
+import LogoRed from "../assets/logo-red.svg";
 import {
   IoRocketOutline,
   IoEye,
@@ -39,6 +41,7 @@ const Home = () => {
   const [startAboutAnim, setStartAboutAnim] = useState(false);
   const [startPartnersAnim, setStartPartnersAnim] = useState(false);
   const titleRef = useRef(null);
+  const theme = useTheme();
 
   const scrollToAbout = () => {
   setStartAboutAnim(true);
@@ -234,7 +237,7 @@ const Home = () => {
                 scale: { duration: 1.2, delay: 0.3, ease: "easeOut" }
               }}
             >
-              <img src={Logo} alt="Insper Blockchain Logo" />
+              <img src={theme === 'red' ? LogoRed : Logo} alt="Insper Blockchain Logo" />
             </Motion.div>
           </div>
         </div>

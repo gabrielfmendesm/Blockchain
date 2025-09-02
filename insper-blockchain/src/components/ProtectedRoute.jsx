@@ -3,10 +3,9 @@ import { useAuth } from '../context/AuthContext';
 
 const ProtectedRoute = ({ children }) => {
   const { isAdmin, bootstrapped } = useAuth();
-  if (!bootstrapped) return null; // or a spinner; keeps it simple
+  if (!bootstrapped) return null;
   if (!isAdmin) return <Navigate to="/login" replace />;
   return children;
 };
 
 export default ProtectedRoute;
-

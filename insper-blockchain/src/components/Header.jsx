@@ -2,7 +2,9 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import './Header.css';
 import Logo from '../assets/logo.svg';
+import LogoRed from '../assets/logo-red.svg';
 import { useAuth } from '../context/AuthContext';
+import useTheme from '../hooks/useTheme'
 
 const Header = () => {
   const [scrollY, setScrollY] = useState(0);
@@ -115,6 +117,7 @@ const Header = () => {
   const textVisible = textScale > 0.01 && textOpacity > 0.05;
 
   const { isAdmin, token, username, logout } = useAuth();
+  const theme = useTheme();
 
   return (
     <header
@@ -141,7 +144,7 @@ const Header = () => {
         <div ref={leftRef} className="header__left">
           <div className="header__logo">
             <img
-              src={Logo}
+              src={theme === 'red' ? LogoRed : Logo}
               alt="Blockchain Insper Logo"
               className="header__logo-img"
             />

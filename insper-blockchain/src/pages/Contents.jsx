@@ -157,12 +157,10 @@ const Contents = () => {
           const elapsed = performance.now() - effectStart;
           let baseDelay;
           if (changed) {
-            baseDelay = 120; // fast when switching filters
+            baseDelay = 120;
           } else if (elapsed < uiReadyDelay - 50) {
-            // Before header/filters finish animating
             baseDelay = uiReadyDelay;
           } else {
-            // Scrolling further down the page: reveal quickly
             baseDelay = 40;
           }
           const stagger = Math.min(idx * 50, 250);
@@ -200,8 +198,6 @@ const Contents = () => {
     if (selected === 'all') return items;
     return items.filter((it) => it.__type === selected);
   }, [items, selected]);
-
-  // initial header animation flag
 
   const limits = {
     event: 500,

@@ -1,6 +1,6 @@
 .projects-wrapper {
   min-height: 100vh;
-  background: #ffffff;
+  background: var(--bg-primary);
   position: relative;
 }
 
@@ -36,7 +36,7 @@
   height: 420px;
   left: -10%;
   top: 5%;
-  background: radial-gradient(circle at 30% 30%, rgba(246,139,35,0.95), rgba(255,154,60,0.85) 60%, rgba(255,154,60,0.0) 100%);
+  background: radial-gradient(circle at 30% 30%, rgba(var(--accent-primary-rgb),0.95), rgba(var(--accent-secondary-rgb),0.85) 60%, rgba(var(--accent-secondary-rgb),0.0) 100%);
   animation: fadeIn 2s ease-in-out forwards, float-1 18s ease-in-out infinite;
 }
 
@@ -45,7 +45,7 @@
   height: 300px;
   right: -6%;
   top: 20%;
-  background: radial-gradient(circle at 30% 30%, rgba(255,154,60,0.9), rgba(246,139,35,0.8) 60%, rgba(246,139,35,0.0) 100%);
+  background: radial-gradient(circle at 30% 30%, rgba(var(--accent-secondary-rgb),0.9), rgba(var(--accent-primary-rgb),0.8) 60%, rgba(var(--accent-primary-rgb),0.0) 100%);
   animation: fadeIn 2s ease-in-out forwards, float-2 22s ease-in-out infinite;
 }
 
@@ -54,7 +54,7 @@
   height: 360px;
   left: 10%;
   bottom: -8%;
-  background: radial-gradient(circle at 30% 30%, rgba(246,139,35,0.88), rgba(255,154,60,0.75) 60%, rgba(255,154,60,0.0) 100%);
+  background: radial-gradient(circle at 30% 30%, rgba(var(--accent-primary-rgb),0.88), rgba(var(--accent-secondary-rgb),0.75) 60%, rgba(var(--accent-secondary-rgb),0.0) 100%);
   animation: fadeIn 2s ease-in-out forwards, float-3 26s ease-in-out infinite;
 }
 
@@ -63,7 +63,7 @@
   height: 220px;
   right: 12%;
   bottom: 5%;
-  background: radial-gradient(circle at 30% 30%, rgba(255,154,60,0.88), rgba(246,139,35,0.8) 60%, rgba(246,139,35,0.0) 100%);
+  background: radial-gradient(circle at 30% 30%, rgba(var(--accent-secondary-rgb),0.88), rgba(var(--accent-primary-rgb),0.8) 60%, rgba(var(--accent-primary-rgb),0.0) 100%);
   animation: fadeIn 2s ease-in-out forwards, float-4 20s ease-in-out infinite;
 }
 
@@ -73,7 +73,7 @@
   left: 50%;
   top: 50%;
   transform: translateX(-50%);
-  background: radial-gradient(circle at 30% 30%, rgba(246,139,35,0.95), rgba(255,154,60,0.85) 60%, rgba(255,154,60,0.0) 100%);
+  background: radial-gradient(circle at 30% 30%, rgba(var(--accent-primary-rgb),0.95), rgba(var(--accent-secondary-rgb),0.85) 60%, rgba(var(--accent-secondary-rgb),0.0) 100%);
   filter: blur(18px);
   opacity: 0;
   animation: fadeIn 2s ease-in-out forwards, float-5 24s ease-in-out infinite;
@@ -150,9 +150,9 @@
 .projects-hero__title {
   font-size: clamp(3rem, 7vw, 5rem);
   font-weight: 700;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin-bottom: 1rem;
-  background: linear-gradient(135deg, #f68b23, #ff9a3c);
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -163,7 +163,7 @@
 }
 
 .projects-hero__highlight {
-  background: linear-gradient(135deg, #f68b23, #ff9a3c);
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -171,7 +171,7 @@
 
 .projects-hero__subtitle {
   font-size: 1.2rem;
-  color: #6c757d;
+  color: var(--text-secondary);
   margin-bottom: 2rem;
   opacity: 0;
   animation: fadeInUp 1s ease 0.7s forwards;
@@ -180,7 +180,7 @@
 .typing-container {
   position: relative;
   display: inline-block;
-  color: #f68b23;
+  color: var(--accent-primary);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -195,7 +195,7 @@
   transform: translateY(-50%);
   height: 0.95em;
   width: 3px;
-  background: #f68b23;
+  background: var(--accent-primary);
   display: inline-block;
   opacity: 0;
   transition: opacity 0.3s ease;
@@ -268,7 +268,7 @@
 .project-title {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin-bottom: 1.5rem;
   line-height: 1.2;
 }
@@ -276,7 +276,7 @@
 .project-description {
   font-size: 1.1rem;
   line-height: 1.7;
-  color: #6c757d;
+  color: var(--text-secondary);
   font-weight: 500;
 }
 
@@ -295,7 +295,7 @@
 
 .project-image-wrapper:hover {
   transform: translateY(-10px) scale(1.02);
-  box-shadow: 0 30px 60px rgba(246, 139, 35, 0.2);
+  box-shadow: 0 30px 60px rgba(var(--accent-primary-rgb), 0.2);
 }
 
 .project-image {
@@ -308,7 +308,7 @@
 .project-image-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(246, 139, 35, 0.1), rgba(255, 154, 60, 0.05));
+  background: linear-gradient(135deg, rgba(var(--accent-primary-rgb), 0.1), rgba(var(--accent-secondary-rgb), 0.05));
   opacity: 0;
   transition: opacity 0.3s ease;
 }
